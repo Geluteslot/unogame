@@ -72,7 +72,7 @@ export default function WaitingRoom() {
   // Countdown
   useEffect(() => {
     if (countdown === null || countdown <= 0) {
-      if (countdown === 0) setLocation("/gameplay");
+      if (countdown === 0) setLocation(`/gameplay?players=${maxPlayers}`);
       return;
     }
     const t = setTimeout(() => setCountdown((c) => (c !== null ? c - 1 : null)), 1000);
