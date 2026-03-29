@@ -3,6 +3,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { PlayerProvider } from "@/hooks/use-player";
+import { MusicController } from "@/components/MusicController";
 
 // Pages
 import Splash from "./pages/splash";
