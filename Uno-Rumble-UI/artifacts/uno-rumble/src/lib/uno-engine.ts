@@ -28,6 +28,13 @@ export interface Player {
 
 export type GamePhase = "countdown" | "playing" | "colorPick" | "gameOver";
 
+/** Visual effect triggered when a special card is played */
+export interface ActiveEffect {
+  type: "skip" | "reverse" | "draw2" | "draw4" | "wild";
+  targetName?: string;  // the player affected
+  color?: CardColor;    // chosen color for Wild/+4
+}
+
 export interface GameState {
   players: Player[];
   drawPile: Card[];
@@ -39,6 +46,7 @@ export interface GameState {
   winner: Player | null;
   pendingWild: Card | null;    // card waiting for color selection
   lastEffect: string;          // notification text for last effect
+  pendingEffect: ActiveEffect | null; // visual-only effect to show in UI
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -222,5 +230,6 @@ export function initGame(playerCount: number, humanName: string): GameState {
     winner: null,
     pendingWild: null,
     lastEffect: "",
+    pendingEffect: null,
   };
 }
