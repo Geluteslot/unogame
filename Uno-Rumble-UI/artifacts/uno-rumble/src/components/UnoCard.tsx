@@ -1,43 +1,213 @@
 /**
- * UnoCard.tsx  — Enhanced visual design
- * Gradient colors, gloss overlay, animated glow for playable cards,
- * rich special-card symbols, better back design
+ * UnoCard.tsx — Authentic UNO Card Design
+ *
+ * Matches real physical UNO cards:
+ *  • Solid bright color background per suit
+ *  • White solid oval in center (slightly rotated)
+ *  • Number / symbol rendered in CARD COLOR inside the white oval
+ *  • Skip  → circle with diagonal slash (⊘ style SVG)
+ *  • Rev   → two circular arrows SVG
+ *  • +2    → "+2" large bold + two card silhouettes
+ *  • Wild  → four colored quadrants (red/blue/green/yellow)
+ *  • +4    → four card silhouettes + "+4" text
+ *  • Playable cards pulse with matching glow
  */
 
 import React from "react";
 import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
 
+// ── Public types ──────────────────────────────────────────────────────────────
 export type CardColor = "red" | "blue" | "green" | "yellow" | "black";
 export type CardValue =
   | "0" | "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9"
   | "+2" | "+4" | "Skip" | "Rev" | "Wild";
 
-// ── Human-readable symbols for special values ─────────────────────────────────
-const VALUE_DISPLAY: Partial<Record<CardValue, string>> = {
-  Skip: "⊘",
-  Rev:  "↺",
-  Wild: "★",
-  "+2": "+2",
-  "+4": "+4",
+// ── Per-color design tokens ───────────────────────────────────────────────────
+const COLOR_BG: Record<CardColor, string> = {
+  red:    "bg-red-500",
+  blue:   "bg-blue-500",
+  green:  "bg-green-500",
+  yellow: "bg-yellow-400",
+  black:  "bg-gray-950",
 };
 
-// ── Color themes ──────────────────────────────────────────────────────────────
-const COLOR_GRADIENT: Record<CardColor, string> = {
-  red:    "bg-gradient-to-br from-red-400 via-red-500 to-red-800",
-  blue:   "bg-gradient-to-br from-blue-400 via-blue-500 to-blue-800",
-  green:  "bg-gradient-to-br from-emerald-400 via-green-500 to-green-800",
-  yellow: "bg-gradient-to-br from-yellow-200 via-yellow-400 to-yellow-600",
-  black:  "bg-gradient-to-br from-violet-600 via-gray-800 to-gray-950",
+// Text color used INSIDE the white oval (matches card background)
+const COLOR_TEXT: Record<CardColor, string> = {
+  red:    "#dc2626",
+  blue:   "#1d4ed8",
+  green:  "#15803d",
+  yellow: "#a16207",
+  black:  "#111827",
 };
 
-const GLOW_RGBA: Record<CardColor, string> = {
+const GLOW_COLOR: Record<CardColor, string> = {
   red:    "239,68,68",
   blue:   "59,130,246",
   green:  "34,197,94",
   yellow: "250,204,21",
   black:  "139,92,246",
 };
+
+// ── SVG Symbols ───────────────────────────────────────────────────────────────
+
+/** Skip — circle with diagonal slash, like a "no entry" sign */
+function SkipSVG({ color }: { color: string }) {
+  return (
+    <svg viewBox="0 0 100 100" className="w-full h-full" fill="none">
+      <circle cx="50" cy="50" r="38" stroke={color} strokeWidth="14" />
+      <line x1="22" y1="78" x2="78" y2="22" stroke={color} strokeWidth="14" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+/** Reverse — two half-circle arrows, one CW and one CCW */
+function ReverseSVG({ color }: { color: string }) {
+  return (
+    <svg viewBox="0 0 100 100" className="w-full h-full" fill="none">
+      {/* Top arrow — points right */}
+      <path
+        d="M 20 35 A 28 28 0 0 1 80 35"
+        stroke={color} strokeWidth="12" strokeLinecap="round"
+      />
+      <polygon points="78,22 88,40 68,40" fill={color} />
+      {/* Bottom arrow — points left */}
+      <path
+        d="M 80 65 A 28 28 0 0 1 20 65"
+        stroke={color} strokeWidth="12" strokeLinecap="round"
+      />
+      <polygon points="22,78 12,60 32,60" fill={color} />
+    </svg>
+  );
+}
+
+/** DrawTwo — two overlapping card outlines with +2 label */
+function DrawTwoSVG({ color }: { color: string }) {
+  return (
+    <svg viewBox="0 0 100 110" className="w-full h-full" fill="none">
+      {/* Back card */}
+      <rect x="28" y="10" width="38" height="56" rx="5" fill={color} opacity="0.55" />
+      {/* Front card */}
+      <rect x="34" y="22" width="38" height="56" rx="5" fill={color} />
+      {/* +2 label */}
+      <text x="53" y="61" textAnchor="middle" fontSize="26" fontWeight="900"
+        fontFamily="Arial,sans-serif" fill="white">+2</text>
+    </svg>
+  );
+}
+
+/**
+ * Wild — four colored quadrants inside an oval.
+ * Uses CSS overflow:hidden + border-radius to avoid SVG clipPath ID conflicts.
+ */
+function WildOval() {
+  return (
+    <div
+      className="relative w-[62%] h-[72%] overflow-hidden -rotate-[15deg] flex-shrink-0"
+      style={{
+        borderRadius: "45%",
+        boxShadow: "0 2px 8px rgba(0,0,0,0.3), inset 0 1px 3px rgba(255,255,255,0.3)",
+        border: "2.5px solid rgba(255,255,255,0.7)",
+      }}
+    >
+      {/* Four color quadrants */}
+      <div className="absolute inset-0 grid grid-cols-2 grid-rows-2">
+        <div className="bg-red-500" />
+        <div className="bg-blue-600" />
+        <div className="bg-yellow-400" />
+        <div className="bg-green-500" />
+      </div>
+      {/* Divider cross */}
+      <div className="absolute inset-0 flex items-center pointer-events-none">
+        <div className="w-full h-[2.5px] bg-white/70" />
+      </div>
+      <div className="absolute inset-0 flex justify-center pointer-events-none">
+        <div className="w-[2.5px] h-full bg-white/70" />
+      </div>
+    </div>
+  );
+}
+
+/** Wild Draw Four — four mini colored cards + "+4" text */
+function DrawFourSVG() {
+  const colors = ["#ef4444", "#facc15", "#3b82f6", "#22c55e"];
+  const offsets = [0, 8, 16, 24];
+  return (
+    <svg viewBox="0 0 110 100" className="w-full h-full">
+      {/* Stacked mini cards */}
+      {colors.map((c, i) => (
+        <rect key={i} x={offsets[i] + 4} y={offsets[i]} width="55" height="72" rx="5"
+          fill={c} stroke="white" strokeWidth="2" />
+      ))}
+      {/* +4 text on top card */}
+      <text x="58" y="50" textAnchor="middle" fontSize="28" fontWeight="900"
+        fontFamily="Arial,sans-serif" fill="white"
+        style={{ textShadow: "1px 1px 0 #000" }}>
+        +4
+      </text>
+    </svg>
+  );
+}
+
+// ── Corner indicator ──────────────────────────────────────────────────────────
+function CornerValue({ value, flip, color }: { value: string; flip?: boolean; color: string }) {
+  const display = value === "Rev" ? "↺" : value === "Skip" ? "⊘" : value;
+  return (
+    <span
+      className={cn(
+        "absolute font-black leading-none select-none",
+        "text-sm md:text-base",
+        flip ? "bottom-1 right-1.5 rotate-180" : "top-1 left-1.5"
+      )}
+      style={{ color, textShadow: "0 1px 2px rgba(0,0,0,0.25)" }}
+    >
+      {display}
+    </span>
+  );
+}
+
+// ── Card face content ─────────────────────────────────────────────────────────
+function CardCenter({ color, value }: { color: CardColor; value: CardValue }) {
+  const textColor = COLOR_TEXT[color];
+
+  // Wild cards: 4-color oval (no white bg, use WildOval)
+  if (value === "Wild") return <WildOval />;
+  if (value === "+4")   return <DrawFourSVG />;
+
+  // ── White oval container ──────────────────────────────────────────────────
+  return (
+    <div
+      className="w-[62%] h-[72%] rounded-[45%] flex items-center justify-center bg-white -rotate-[15deg]"
+      style={{ boxShadow: "inset 0 2px 6px rgba(0,0,0,0.10), 0 2px 6px rgba(0,0,0,0.15)" }}
+    >
+      {/* Inner content — rotate back to read */}
+      <div className="rotate-[15deg] w-full h-full flex items-center justify-center">
+        {value === "Skip" && (
+          <div className="w-[65%] h-[65%]"><SkipSVG color={textColor} /></div>
+        )}
+        {value === "Rev" && (
+          <div className="w-[72%] h-[72%]"><ReverseSVG color={textColor} /></div>
+        )}
+        {value === "+2" && (
+          <div className="w-[72%] h-[82%]"><DrawTwoSVG color={textColor} /></div>
+        )}
+        {/* Numbers 0–9 */}
+        {!["Skip", "Rev", "+2"].includes(value) && (
+          <span
+            className="font-black leading-none tracking-tight"
+            style={{
+              color: textColor,
+              fontSize: "clamp(2rem,6vw,3.2rem)",
+              textShadow: "1px 2px 0 rgba(0,0,0,0.15)",
+            }}
+          >
+            {value}
+          </span>
+        )}
+      </div>
+    </div>
+  );
+}
 
 // ── Props ─────────────────────────────────────────────────────────────────────
 interface UnoCardProps {
@@ -49,77 +219,70 @@ interface UnoCardProps {
   isBack?: boolean;
 }
 
-// ── Component ─────────────────────────────────────────────────────────────────
-export function UnoCard({
-  color,
-  value,
-  isPlayable = false,
-  onClick,
-  className,
-  isBack = false,
-}: UnoCardProps) {
-  const display = VALUE_DISPLAY[value] ?? value;
-  const glow    = GLOW_RGBA[color];
-
-  // ── CARD BACK ────────────────────────────────────────────────────────────────
-  if (isBack) {
-    return (
-      <div
-        className={cn(
-          "relative w-20 h-32 md:w-24 md:h-36 rounded-xl border-[3px] border-white",
-          "bg-gradient-to-br from-slate-700 via-slate-800 to-slate-950",
-          "flex items-center justify-center flex-shrink-0 overflow-hidden",
-          "shadow-[0_6px_24px_rgba(0,0,0,0.6)]",
-          className
-        )}
-      >
-        {/* Diagonal stripe pattern */}
-        <div
-          className="absolute inset-0 opacity-[0.07]"
-          style={{
-            backgroundImage:
-              "repeating-linear-gradient(45deg,rgba(255,255,255,0.8) 0,rgba(255,255,255,0.8) 1px,transparent 1px,transparent 9px)",
-          }}
-        />
-        {/* Center UNO oval */}
-        <div className="relative w-14 h-20 rounded-full border-2 border-white/70 flex items-center justify-center -rotate-12 bg-primary shadow-[0_0_20px_rgba(255,0,127,0.5)]">
-          <span className="text-lg font-display text-white tracking-tighter drop-shadow-md rotate-12">
-            UNO
-          </span>
-        </div>
-        {/* Top-left / bottom-right mini dots */}
-        <span className="absolute top-1.5 left-2 text-[9px] text-white/50 font-display">●</span>
-        <span className="absolute bottom-1.5 right-2 text-[9px] text-white/50 font-display rotate-180">●</span>
-        {/* Gloss */}
-        <div
-          className="absolute inset-0 rounded-xl pointer-events-none"
-          style={{ background: "linear-gradient(135deg,rgba(255,255,255,0.15) 0%,transparent 50%)" }}
-        />
+// ─────────────────────────────────────────────────────────────────────────────
+// CARD BACK
+// ─────────────────────────────────────────────────────────────────────────────
+function CardBack({ className }: { className?: string }) {
+  return (
+    <div
+      className={cn(
+        "relative w-20 h-32 md:w-24 md:h-36 rounded-xl border-[3px] border-white flex-shrink-0 overflow-hidden",
+        "bg-black shadow-[0_4px_18px_rgba(0,0,0,0.55)]",
+        className
+      )}
+    >
+      {/* Red/black wavy diagonal pattern */}
+      <div className="absolute inset-0 bg-red-700">
+        <svg className="absolute inset-0 w-full h-full" viewBox="0 0 80 128" preserveAspectRatio="none">
+          {/* Diagonal stripes */}
+          {Array.from({ length: 20 }).map((_, i) => (
+            <line key={i}
+              x1={-40 + i * 16} y1="0" x2={-40 + i * 16 + 80} y2="128"
+              stroke="rgba(0,0,0,0.35)" strokeWidth="8"
+            />
+          ))}
+        </svg>
       </div>
-    );
-  }
+      {/* Black border frame */}
+      <div className="absolute inset-[6px] rounded-lg border-[3px] border-black/50" />
+      {/* Center UNO oval */}
+      <div className="absolute inset-0 flex items-center justify-center">
+        <div className="w-10 h-16 rounded-full bg-black flex items-center justify-center -rotate-12 border-2 border-white/80 shadow-lg">
+          <span className="text-white font-black text-xs tracking-tight rotate-12 select-none">UNO</span>
+        </div>
+      </div>
+    </div>
+  );
+}
 
-  // ── CARD FACE ────────────────────────────────────────────────────────────────
-  // Playable cards pulse with a glow animation
-  const playableAnimate = isPlayable
-    ? {
-        y: [0, -5, 0],
-        boxShadow: [
-          `0 6px 20px rgba(${glow},0.45)`,
-          `0 10px 36px 6px rgba(${glow},0.85)`,
-          `0 6px 20px rgba(${glow},0.45)`,
-        ],
-      }
-    : {
-        y: 0,
-        boxShadow: `0 4px 14px rgba(0,0,0,0.45)`,
-      };
+// ─────────────────────────────────────────────────────────────────────────────
+// MAIN CARD
+// ─────────────────────────────────────────────────────────────────────────────
+export function UnoCard({ color, value, isPlayable = false, onClick, className, isBack = false }: UnoCardProps) {
+  if (isBack) return <CardBack className={className} />;
+
+  const glow = GLOW_COLOR[color];
+  const isWild = value === "Wild" || value === "+4";
+
+  const cornerVal = value === "Rev" ? "↺" : value === "Skip" ? "⊘" : value;
+  const cornerColor = isWild ? "white" : "white";
 
   return (
     <motion.div
-      whileHover={isPlayable ? { y: -18, scale: 1.08 } : {}}
-      whileTap={isPlayable ? { scale: 0.92, y: -6 } : {}}
-      animate={playableAnimate}
+      whileHover={isPlayable ? { y: -20, scale: 1.08 } : {}}
+      whileTap={isPlayable ? { scale: 0.91, y: -6 } : {}}
+      animate={
+        isPlayable
+          ? {
+              y: [0, -5, 0],
+              boxShadow: [
+                `0 4px 18px rgba(${glow},0.4)`,
+                `0 10px 36px 6px rgba(${glow},0.85)`,
+                `0 4px 18px rgba(${glow},0.4)`,
+              ],
+            }
+          : { y: 0, boxShadow: `0 4px 14px rgba(0,0,0,0.4)` }
+      }
       transition={
         isPlayable
           ? { repeat: Infinity, duration: 1.8, ease: "easeInOut" }
@@ -127,59 +290,45 @@ export function UnoCard({
       }
       onClick={isPlayable ? onClick : undefined}
       className={cn(
-        "relative w-20 h-32 md:w-28 md:h-40 rounded-xl border-[4px] border-white",
+        // Size
+        "relative w-20 h-32 md:w-28 md:h-40",
+        // Shape & border
+        "rounded-xl border-[4px] border-white",
+        // Background color
+        COLOR_BG[color],
+        // Layout
         "flex items-center justify-center flex-shrink-0 overflow-hidden",
-        COLOR_GRADIENT[color],
-        isPlayable ? "cursor-pointer" : "cursor-not-allowed",
+        // Cursor
+        isPlayable ? "cursor-pointer" : "cursor-default",
         className
       )}
     >
-      {/* Gloss overlay (top-left diagonal shine) */}
+      {/* Subtle inner shadow / depth */}
+      <div className="absolute inset-[3px] rounded-[10px] border border-white/25 pointer-events-none" />
+
+      {/* Top-left gloss shine */}
       <div
-        className="absolute inset-0 rounded-xl pointer-events-none z-10"
+        className="absolute inset-0 pointer-events-none rounded-xl"
         style={{
           background:
-            "linear-gradient(135deg,rgba(255,255,255,0.30) 0%,rgba(255,255,255,0.06) 40%,transparent 60%)",
+            "linear-gradient(140deg, rgba(255,255,255,0.28) 0%, rgba(255,255,255,0.06) 35%, transparent 55%)",
         }}
       />
 
-      {/* Center oval */}
-      <div className="w-[60%] h-[72%] rounded-[40%] border-[2.5px] border-white/90 flex items-center justify-center -rotate-12 bg-white/15 shadow-inner z-0">
-        <span
-          className={cn(
-            "font-display text-white drop-shadow-[0_2px_6px_rgba(0,0,0,0.7)] tracking-tight",
-            // Bigger for single digits, smaller for long strings
-            value.length === 1
-              ? "text-4xl md:text-5xl"
-              : value.length === 2
-              ? "text-3xl md:text-4xl"
-              : "text-2xl md:text-3xl",
-          )}
-          style={{
-            // Slight rotation to match oval tilt
-            transform: "rotate(12deg)",
-            textShadow: "1px 2px 0 rgba(0,0,0,0.6),-1px -1px 0 rgba(0,0,0,0.3)",
-          }}
-        >
-          {display}
-        </span>
-      </div>
+      {/* Center face content */}
+      <CardCenter color={color} value={value} />
 
       {/* Corner indicators */}
-      <span className="absolute top-1.5 left-2 text-xs md:text-sm font-display text-white drop-shadow z-10 leading-none">
-        {display}
-      </span>
-      <span className="absolute bottom-1.5 right-2 text-xs md:text-sm font-display text-white drop-shadow rotate-180 z-10 leading-none">
-        {display}
-      </span>
+      <CornerValue value={cornerVal} color={cornerColor} />
+      <CornerValue value={cornerVal} color={cornerColor} flip />
 
-      {/* Playable sparkle corner dot */}
+      {/* Playable sparkle dot */}
       {isPlayable && (
         <motion.div
-          className="absolute -top-0.5 -right-0.5 w-3 h-3 rounded-full bg-yellow-300 z-20"
-          animate={{ scale: [1, 1.6, 1] }}
-          transition={{ repeat: Infinity, duration: 0.75 }}
-          style={{ boxShadow: "0 0 10px 3px rgba(250,204,21,0.9)" }}
+          className="absolute -top-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-yellow-300 z-20 border border-yellow-400"
+          animate={{ scale: [1, 1.7, 1] }}
+          transition={{ repeat: Infinity, duration: 0.7 }}
+          style={{ boxShadow: "0 0 12px 3px rgba(250,204,21,1)" }}
         />
       )}
     </motion.div>
