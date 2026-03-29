@@ -1,0 +1,113 @@
+Buatkan UI/game screen interaktif untuk game “Uno Rumble” versi PvP online, dengan visual super menarik, hidup, dan seru. Detail setiap tampilan harus lengkap, modern, dan colorful, seperti game mobile profesional. Tambahkan animasi, efek klik, particle, glow, dan sound effect. Semua elemen dibuat agar user merasa sedang bermain game nyata, termasuk fake balance system.
+
+1️⃣ **Splash Screen & Login**
+- Latar penuh animasi, particle glow, logo “Uno Rumble” di tengah, efek light dan shimmer.
+- Form login:
+  - Input: username, password
+  - Tombol: Login (hover glow), Lupa Password (klik → pop-up reset sederhana)
+  - Tombol Register (klik → form register muncul dengan animasi fade-in)
+- Animasi:
+  - Error shake jika salah input
+  - Login sukses → loading bar animasi 2-3 detik, particle efek
+- Background music battle vibe ringan, efek klik tombol pop.
+
+2️⃣ **Register Form**
+- Input:
+  - Username
+  - Password
+  - Pilih Bank (DANA, GOPAY, BCA, MANDIRI, BNI, BRI)
+  - Nama rekening
+  - Nomor rekening
+- Animasi fade-in form dan tombol submit
+- Validasi input → animasi check / error jika salah
+- Tombol submit → animasi “saving data” 1-2 detik → masuk loading menu
+
+3️⃣ **Loading Menu**
+- Animasi: “Game Loading / Ready to Battle”, vibrant particle, glow efek
+- Background dinamis, musik / efek battle vibe
+- Loading bar animasi, berwarna cerah, smooth
+
+KETIKA MAU MASUK KE MENU ADA ALTERT DIWAJIBKAN MENIGISI NAMA PEMAIN DAN ITU DIHARUSKAN UNTUK YANG BARU DAFTAR DAN MAIN
+
+4️⃣ **Main Menu**
+A. **PvP Room Menu**
+- Pilihan:
+  1. Random Room → pilih jumlah pemain (2P/3P/4P) → matchmaking
+  2. Create Room → pilih jumlah pemain → create → waiting room
+  3. Join Room → masukkan kode → masuk waiting room
+- Waiting room:
+  - Counter player realtime, animasi pop / bounce avatar
+  - Countdown 5 detik sebelum start
+  - Background lively dengan particle, glow, dan musik ringan
+- Animasi tombol hover / klik
+
+KEMUDIAN DISEBELAH KIRI
+ADA MENU PROFILE BULET SEPERTI LOGO DAN ADA NAMA PENGGUNA
+ITU KURANG LEBIH SEPERTI SETING
+
+TAPI KETIKA DIPENCET AKAN ADA BEBERAPA FITUR YANG MENAMPILKAN
+- Tampilan:
+
+FITUR 1 
+Nama Pemain / Sisa Saldo ( bisa represh saldo )
+
+FITUR 2
+PROFILE > YANG MEMPERLIHATKAN NAMA PENGGUNA, BUKAN NAMA PEMAIN, NAMA PENGGUNA KETIKA LOGIN, BANK YANG DIPILIHNYA KETIKA DAFTAR, NOMER REKENINGNYA SERTA ADA FITUR RESET PASSWORD JUGA DISITU
+KETIKA USER MERESET PASSWORD DIMENU SETING PROFILE ITU
+LANGSUNG TINGGAL ISI ADA 2 TAHAP
+KATA SANDI BARU
+KONFIRMASI KATA SANDI
+TERUS MENU PERUBAHAN KAYA DITERIMA GITU
+
+FITUR 3
+Tombol Deposit
+Nanti ditengah diwajibkan deposit ke rekening ini
+Sebagai contoh
+0551553280
+Hafidz Setiawan
+
+Nanti user bisa memilih
+Isi sendiri nominal deposit
+Atau memilih nominalnya
+Kalo memilih nominal diantaranya ada
+10k 20k 30k 40k 50k khusus untuk deposit 50k akan diberikan bonus tambahan dana sekitar 30%
+Nanti user diwajibkan mengisi file disitu
+File tersebut berisi foto, hasil depositan yang dikirimkan ke rekening diatas
+Jika sudah mengisi dan memencet kirim
+akan ada kaya peringatan yang muncu gitu, Deposit sedang diproses, harap tungggu 3/5 menit
+Kemdudian diharuskan represh saldo untuk mengecek saldo sudah masuk apa belum dibagian awal tampilan diatas itu
+
+FITUR 4
+Withdraw
+Ada nama rekening dari hasil daftaran user
+Serta ada nomer rekening user yang didapatkan dari awal register
+Nanti user akan
+- input nominal ( di isi manual oleh user )
+Terus akan ada tombol kirim
+Dan setelah tombol kirim dipencet 
+Akan menampilan
+Withdraw sedang diproses, harap tungggu 3/5 menit
+
+FITUR 5
+  - Riwayat transaksi  (list deposit dari data menu depositan & withdraw dari data menu withdraw) dengan animasi slide-up
+- Background animasi subtle, colorful
+- Efek klik tombol pop / glow
+Ketika user memilih rom
+Rom random atau buat rom sendiri join room
+Maka akan memasuki dibawah ini
+
+5️⃣ **Gameplay Screen (PvP / UNO Style)**
+- Tampilan kartu interaktif, efek glow dan pop saat dimainkan
+- Tombol aksi responsive dengan efek hover & click
+- Animasi special action (flash / shake)
+- Score / multiplier muncul animasi angka naik
+- Background musik gameplay / efek kartu dimainkan
+- Animasi kartu dibagikan, dimainkan, dan stack kartu lawan
+
+6️⃣ **Style & Feel**
+- Vibrant, colorful, playful, modern
+- Glow, particle, pop-up efek di menu, tombol, dan animasi angka
+- UI interaktif dan feedback instan untuk klik / hover
+- Background animated subtle, music & sound effects ringan tapi hidup
+
+-Animasi smooth, responsive, colorful, modern, playful, seperti game mobile profesional

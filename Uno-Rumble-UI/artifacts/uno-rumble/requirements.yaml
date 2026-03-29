@@ -1,0 +1,19 @@
+packages:
+  "framer-motion": "For fluid page transitions, card dealing animations, and glowing neon interaction effects"
+  "canvas-confetti": "For the winner celebration particle burst effect"
+  "@types/canvas-confetti": "Type definitions for canvas-confetti"
+  "clsx": "For merging conditional Tailwind classes in UI components"
+  "tailwind-merge": "For merging standard tailwind component classes smoothly"
+  "lucide-react": "For UI icons in the main menu, profile, and action buttons"
+
+images:
+  - path: "artifacts/uno-rumble/public/images/neon-bg.png"
+    description: "Deep dark navy and purple abstract background with a very subtle retro grid and glowing hot pink and electric blue floating particles"
+    aspect_ratio: "16:9"
+  - path: "artifacts/uno-rumble/public/images/avatar-default.png"
+    description: "Cool illustrated gaming avatar of a mysterious hooded figure with neon cyan highlights on a pure dark background"
+    aspect_ratio: "1:1"
+
+notes:
+  - "App uses localStorage heavily to simulate a real backend database for user profiles, balance, and transaction history."
+  - "The UI relies on Framer Motion for premium game-like feel (page transitions, bouncing buttons, card fly-ins)."

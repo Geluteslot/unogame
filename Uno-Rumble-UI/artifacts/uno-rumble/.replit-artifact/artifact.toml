@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Uno Rumble"
+version = "1.0.0"
+id = "artifacts/uno-rumble"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 20994
+
+[services.development]
+run = "pnpm --filter @workspace/uno-rumble run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/uno-rumble", "run", "build" ]
+publicDir = "artifacts/uno-rumble/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "20994"
+BASE_PATH = "/"

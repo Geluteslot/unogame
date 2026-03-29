@@ -1,0 +1,93 @@
+@import url('https://fonts.googleapis.com/css2?family=Bangers&family=Outfit:wght@400;500;600;700;800;900&display=swap');
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: 'Outfit', sans-serif;
+  --font-display: 'Bangers', cursive;
+
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-border: hsl(var(--border));
+  --color-ring: hsl(var(--ring));
+}
+
+:root {
+  /* Dark neon theme */
+  --background: 240 50% 5%;
+  --foreground: 0 0% 100%;
+  
+  /* Hot Pink */
+  --primary: 328 100% 50%;
+  --primary-foreground: 0 0% 100%;
+  
+  /* Electric Cyan */
+  --secondary: 180 100% 50%;
+  --secondary-foreground: 240 50% 5%;
+  
+  /* Golden Yellow */
+  --accent: 45 100% 50%;
+  --accent-foreground: 240 50% 5%;
+
+  /* Neon Red/Orange */
+  --destructive: 0 100% 55%;
+  --destructive-foreground: 0 0% 100%;
+
+  --muted: 240 30% 15%;
+  --muted-foreground: 240 20% 70%;
+
+  --card: 240 40% 8%;
+  --card-foreground: 0 0% 100%;
+
+  --border: 240 30% 20%;
+  --ring: 328 100% 50%;
+}
+
+@layer base {
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    background-image: radial-gradient(circle at 50% 0%, #1a0b2e 0%, #050510 100%);
+    background-attachment: fixed;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    letter-spacing: 0.05em;
+  }
+}
+
+@layer utilities {
+  .text-gradient-neon {
+    background: linear-gradient(135deg, #ff007f 0%, #00f0ff 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 8px rgba(255, 0, 127, 0.4));
+  }
+  
+  .shadow-neon-pink {
+    box-shadow: 0 0 10px rgba(255, 0, 127, 0.5), 0 0 20px rgba(255, 0, 127, 0.3);
+  }
+  
+  .shadow-neon-blue {
+    box-shadow: 0 0 10px rgba(0, 240, 255, 0.5), 0 0 20px rgba(0, 240, 255, 0.3);
+  }
+  
+  .shadow-neon-yellow {
+    box-shadow: 0 0 10px rgba(255, 230, 0, 0.5), 0 0 20px rgba(255, 230, 0, 0.3);
+  }
+  
+  .glass-panel {
+    @apply bg-white/5 backdrop-blur-md border border-white/10;
+  }
+}
